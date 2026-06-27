@@ -1,0 +1,184 @@
+<Window
+    x:Class="Shift_Scheduler.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Shift_Scheduler"
+    xmlns:viewModels="using:ShiftScheduler.ViewModels"
+    xmlns:models="using:Shift_Scheduler.Models"
+    Title="ShiftScheduler - Grafik Pracowniczy">
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,20">
+            <TextBlock Text="Zaloguj się jako:" VerticalAlignment="Center" FontSize="16"/>
+            <ComboBox ItemsSource="{x:Bind ViewModel.Employees}" SelectedItem="{x:Bind ViewModel.SelectedUser, Mode=TwoWay}" DisplayMemberPath="DisplayRoleName" Width="300" PlaceholderText="Wybierz profil..."/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+
+            <ScrollViewer Visibility="{x:Bind ViewModel.ManagerVisibility, Mode=OneWay}" VerticalScrollBarVisibility="Auto">
+                <StackPanel VerticalAlignment="Stretch" Spacing="20">
+                    <TextBlock Text="Panel Kierownika" FontSize="24" FontWeight="Bold"/>
+
+                    <Grid ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Zespół" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <ListView ItemsSource="{x:Bind ViewModel.Employees}" SelectedItem="{x:Bind ViewModel.SelectedEmployee, Mode=TwoWay}" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Height="594
+                                      " Padding="5">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Employee">
+                                        <StackPanel Orientation="Horizontal" Spacing="15" Padding="5,5">
+                                            <TextBlock Text="{x:Bind FullName}" FontWeight="Bold" Width="180"/>
+                                            <TextBlock Text="Rola:" Foreground="Gray"/>
+                                            <TextBlock Text="{x:Bind Role}" Width="80"/>
+                                            <TextBlock Text="Dział:" Foreground="Gray"/>
+                                            <TextBlock Text="{x:Bind DisplayGroupName}" Width="80" FontWeight="SemiBold"/>
+                                            <TextBlock Text="Max h:" Foreground="Gray"/>
+                                            <TextBlock Text="{x:Bind MaxHoursPerMonth}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                            <Button Content="Usuń wybranego pracownika" Command="{x:Bind ViewModel.DeleteEmployeeCommand}" HorizontalAlignment="Right" Margin="0,10,0,0" Foreground="Red" Background="Transparent" BorderBrush="Red"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="15">
+                            <StackPanel Spacing="10" Background="Black" Padding="15" CornerRadius="8">
+                                <TextBlock Text="Dodaj pracownika" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBox Header="Imię" Text="{x:Bind ViewModel.NewFirstName, Mode=TwoWay}"/>
+                                <TextBox Header="Nazwisko" Text="{x:Bind ViewModel.NewLastName, Mode=TwoWay}"/>
+                                <ComboBox Header="Przypisz do grupy" ItemsSource="{x:Bind ViewModel.Groups}" SelectedItem="{x:Bind ViewModel.SelectedGroupForEmployee, Mode=TwoWay}" DisplayMemberPath="Name" HorizontalAlignment="Stretch"/>
+                                <NumberBox Header="Wymiar etatu" Value="{x:Bind ViewModel.NewFTE, Mode=TwoWay}" Minimum="0.1" Maximum="1.0" SmallChange="0.25" SpinButtonPlacementMode="Compact"/>
+                                <Button Content="Dodaj do zespołu" Command="{x:Bind ViewModel.AddEmployeeCommand}" HorizontalAlignment="Stretch" Style="{ThemeResource AccentButtonStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Spacing="10" Background="Black" Padding="15" CornerRadius="8">
+                                <TextBlock Text="Zarządzanie działami" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBox Header="Nowy dział (np. Magazyn)" Text="{x:Bind ViewModel.NewGroupName, Mode=TwoWay}"/>
+                                <Button Content="Utwórz grupę" Command="{x:Bind ViewModel.AddGroupCommand}" HorizontalAlignment="Stretch"/>
+                                <MenuFlyoutSeparator Margin="0,5"/>
+                                <ComboBox Header="Wybierz dział do usunięcia" ItemsSource="{x:Bind ViewModel.Groups}" SelectedItem="{x:Bind ViewModel.SelectedGroupToDelete, Mode=TwoWay}" DisplayMemberPath="Name" HorizontalAlignment="Stretch"/>
+                                <Button Content="Usuń dział" Command="{x:Bind ViewModel.DeleteGroupCommand}" HorizontalAlignment="Stretch" Foreground="Red" Background="Transparent" BorderBrush="Red"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <MenuFlyoutSeparator Margin="0,10"/>
+
+                    <Grid ColumnSpacing="20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Spacing="15" Background="Black" Padding="15" CornerRadius="8" VerticalAlignment="Top">
+                            <TextBlock Text="Generuj nowy grafik" FontSize="16" FontWeight="SemiBold"/>
+                            <ComboBox Header="Wybierz grupę docelową" ItemsSource="{x:Bind ViewModel.Groups}" SelectedItem="{x:Bind ViewModel.SelectedGroupForSchedule, Mode=TwoWay}" DisplayMemberPath="Name" HorizontalAlignment="Stretch"/>
+                            <CalendarDatePicker Header="Data rozpoczęcia" Date="{x:Bind ViewModel.ScheduleStartDate, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                            <CalendarDatePicker Header="Data zakończenia" Date="{x:Bind ViewModel.ScheduleEndDate, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                            <NumberBox Header="Osób na zmianie" Value="{x:Bind ViewModel.RequiredEmployees, Mode=TwoWay}" Minimum="1" SpinButtonPlacementMode="Inline"/>
+
+                            <StackPanel Spacing="10" Margin="0,10,0,0">
+                                <Button Content="UTWÓRZ GRAFIK" Command="{x:Bind ViewModel.GenerateScheduleCommand}" Style="{ThemeResource AccentButtonStyle}" FontWeight="Bold" HorizontalAlignment="Stretch" Height="40"/>
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="Eksport Excel" Command="{x:Bind ViewModel.ExportScheduleCommand}" HorizontalAlignment="Stretch"/>
+                                    <Button Grid.Column="1" Content="Wyczyść" Command="{x:Bind ViewModel.ClearScheduleCommand}" HorizontalAlignment="Stretch"/>
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Wygenerowany Grafik Pracy" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <ListView ItemsSource="{x:Bind ViewModel.GroupedSchedule}" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Height="360" Padding="5">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:DailySchedule">
+                                        <TextBlock Text="{x:Bind DisplayText}" Padding="5,3" FontSize="13" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <StackPanel Visibility="{x:Bind ViewModel.EmployeeVisibility, Mode=OneWay}" VerticalAlignment="Stretch">
+                <TextBlock Text="Mój Grafik i Dostępność" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Spacing="15" Background="Black" Padding="20" CornerRadius="8">
+                        <TextBlock Text="Zgłoś dostępność" FontSize="18" FontWeight="SemiBold"/>
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+                            <CalendarDatePicker Grid.Column="0" Header="Od dnia" Date="{x:Bind ViewModel.SelectedDate, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                            <CalendarDatePicker Grid.Column="1" Header="Do dnia" Date="{x:Bind ViewModel.AvailabilityEndDate, Mode=TwoWay}" HorizontalAlignment="Stretch"/>
+                        </Grid>
+
+                        <ToggleSwitch Header="Czy możesz pracować?" IsOn="{x:Bind ViewModel.IsAvailable, Mode=TwoWay}" OnContent="Tak" OffContent="Nie"/>
+                        <TimePicker Header="Od godziny" Time="{x:Bind ViewModel.StartTime, Mode=TwoWay}" HorizontalAlignment="Stretch" ClockIdentifier="24HourClock"/>
+                        <TimePicker Header="Do godziny" Time="{x:Bind ViewModel.EndTime, Mode=TwoWay}" HorizontalAlignment="Stretch" ClockIdentifier="24HourClock"/>
+                        <Button Content="Zapisz dostępność" Command="{x:Bind ViewModel.AddAvailabilityCommand}" HorizontalAlignment="Stretch" Style="{ThemeResource AccentButtonStyle}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="10">
+                        <TextBlock Text="Twoje zgłoszone dni" FontSize="18" FontWeight="SemiBold"/>
+                        
+                        <TabView IsAddTabButtonVisible="False" AllowDropTabs="False" TabWidthMode="SizeToContent"
+         SelectedIndex="{x:Bind ViewModel.SelectedMonthIndex, Mode=TwoWay}">
+                            <TabViewItem Header="Styczeń" IsClosable="False"/>
+                            <TabViewItem Header="Luty" IsClosable="False"/>
+                            <TabViewItem Header="Marzec" IsClosable="False"/>
+                            <TabViewItem Header="Kwiecień" IsClosable="False"/>
+                            <TabViewItem Header="Maj" IsClosable="False"/>
+                            <TabViewItem Header="Czerwiec" IsClosable="False"/>
+                            <TabViewItem Header="Lipiec" IsClosable="False"/>
+                            <TabViewItem Header="Sierpień" IsClosable="False"/>
+                            <TabViewItem Header="Wrzesień" IsClosable="False"/>
+                            <TabViewItem Header="Październik" IsClosable="False"/>
+                            <TabViewItem Header="Listopad" IsClosable="False"/>
+                            <TabViewItem Header="Grudzień" IsClosable="False"/>
+                        </TabView>
+
+                        <ListView ItemsSource="{x:Bind ViewModel.CurrentUserAvailabilities}" SelectedItem="{x:Bind ViewModel.SelectedAvailability, Mode=TwoWay}" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4" Height="600
+                                  " Padding="5">
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Availability">
+                                    <StackPanel Orientation="Horizontal" Spacing="15" Padding="5,10">
+                                        <TextBlock Text="{x:Bind Date}" FontWeight="Bold" Width="180"/>
+                                        <TextBlock Text="Gotowy do pracy:" Foreground="Gray"/>
+                                        <TextBlock Text="{x:Bind IsAvailable}" Width="40"/>
+                                        <TextBlock Text="Od:" Foreground="Gray"/>
+                                        <TextBlock Text="{x:Bind StartTime}" Width="70"/>
+                                        <TextBlock Text="Do:" Foreground="Gray"/>
+                                        <TextBlock Text="{x:Bind EndTime}" Width="70"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <Button Content="Usuń wybrany dzień" Command="{x:Bind ViewModel.DeleteAvailabilityCommand}" HorizontalAlignment="Right" Foreground="Red" Background="Transparent" BorderBrush="Red"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+        </Grid>
+    </Grid>
+</Window>

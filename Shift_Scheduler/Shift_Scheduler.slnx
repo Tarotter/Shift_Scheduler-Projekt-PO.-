@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../ShiftScheduler.Core/ShiftScheduler.Core.csproj" Id="84b35786-ab29-4142-9456-c7bce03a4355" />
+  <Project Path="../Shift_Scheduler.Tests/Shift_Scheduler.Tests.csproj" Id="50210980-ac04-4a12-8249-5a44336add60">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
+  <Project Path="Shift_Scheduler.csproj">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+    <Platform Solution="*|x86" Project="x86" />
+    <Deploy />
+  </Project>
+</Solution>

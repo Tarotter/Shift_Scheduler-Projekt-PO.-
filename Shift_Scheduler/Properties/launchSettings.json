@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Shift_Schedluer(repack) (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Shift_Schedluer(repack) (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

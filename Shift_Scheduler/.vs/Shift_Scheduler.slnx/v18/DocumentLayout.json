@@ -1,0 +1,80 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Karol\\source\\repos\\Shift_Scheduler\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{50210980-AC04-4A12-8249-5A44336ADD60}|..\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj|c:\\users\\karol\\source\\repos\\shift_scheduler.tests\\scheduleservicetests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{50210980-AC04-4A12-8249-5A44336ADD60}|..\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj|c:\\users\\karol\\source\\repos\\shift_scheduler.tests\\shift_scheduler.tests.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84B35786-AB29-4142-9456-C7BCE03A4355}|..\\ShiftScheduler.Core\\ShiftScheduler.Core.csproj|c:\\users\\karol\\source\\repos\\shiftscheduler.core\\shiftscheduler.core.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 334,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ScheduleServiceTests.cs",
+              "DocumentMoniker": "C:\\Users\\Karol\\source\\repos\\Shift_Scheduler.Tests\\ScheduleServiceTests.cs",
+              "RelativeDocumentMoniker": "..\\Shift_Scheduler.Tests\\ScheduleServiceTests.cs",
+              "ToolTip": "C:\\Users\\Karol\\source\\repos\\Shift_Scheduler.Tests\\ScheduleServiceTests.cs",
+              "RelativeToolTip": "..\\Shift_Scheduler.Tests\\ScheduleServiceTests.cs",
+              "ViewState": "AgIAADcBAAAAAAAAAAAAAFIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-27T22:32:17.012Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ShiftScheduler.Core.csproj",
+              "DocumentMoniker": "C:\\Users\\Karol\\source\\repos\\ShiftScheduler.Core\\ShiftScheduler.Core.csproj",
+              "RelativeDocumentMoniker": "..\\ShiftScheduler.Core\\ShiftScheduler.Core.csproj",
+              "ToolTip": "C:\\Users\\Karol\\source\\repos\\ShiftScheduler.Core\\ShiftScheduler.Core.csproj",
+              "RelativeToolTip": "..\\ShiftScheduler.Core\\ShiftScheduler.Core.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-27T22:32:12.726Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Shift_Scheduler.Tests.csproj",
+              "DocumentMoniker": "C:\\Users\\Karol\\source\\repos\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj",
+              "RelativeDocumentMoniker": "..\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj",
+              "ToolTip": "C:\\Users\\Karol\\source\\repos\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj",
+              "RelativeToolTip": "..\\Shift_Scheduler.Tests\\Shift_Scheduler.Tests.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-27T22:32:10.751Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 25,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
